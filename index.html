@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang! 🎉</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f7f1e3;
+            color: #404040;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* Screen 1: Welcome */
+        #welcome-screen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .envelope-container {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .envelope-container:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope {
+            font-size: 80px;
+            animation: float 2s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #d16b74;
+            margin-bottom: 10px;
+        }
+
+        p.instruction {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+
+        /* Screen 2: Quiz */
+        #quiz-screen {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .quiz-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            position: relative;
+            height: 50px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-yes {
+            background-color: #d16b74;
+            color: white;
+        }
+
+        .btn-no {
+            background-color: #bdc3c7;
+            color: white;
+            position: absolute;
+        }
+
+        /* Screen 3: Main Celebration */
+        #main-screen {
+            display: none;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .confetti {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .main-title {
+            font-size: 32px;
+            color: #d16b74;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        /* Slideshow / Photo Gallery Placeholder */
+        .photo-frame {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+            display: inline-block;
+            margin: 20px auto;
+            max-width: 280px;
+            transform: rotate(-3deg);
+            transition: transform 0.3s;
+        }
+
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.03);
+        }
+
+        .photo-placeholder {
+            width: 250px;
+            height: 250px;
+            background-color: #eee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #aaa;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+
+        .caption {
+            margin-top: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .letter-box {
+            background: white;
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: left;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+            line-height: 1.6;
+            border-left: 5px solid #d16b74;
+        }
+
+        /* Spotify Embed Container */
+        .music-box {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SCREEN 1: WELCOME -->
+    <div id="welcome-screen">
+        <h1>Hai Terfavorit-ku! Ada surat buat kamu...</h1>
+        <p class="instruction">Coba klik amplop di bawah ini</p>
+        <div class="envelope-container" onclick="goToQuiz()">
+            <div class="envelope">✉️</div>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: INTERACTIVE QUIZ -->
+    <div id="quiz-screen">
+        <div class="quiz-card">
+            <h2 id="quiz-text" style="color: #d16b74; font-size: 20px;">Sebelum dibuka, jawab jujur: Aku ngeselin nggak hari ini? 😜</h2>
+            <div class="btn-container">
+                <button class="btn-yes" onclick="nextQuizStep()">Nggak Kok</button>
+                <button class="btn-no" id="btn-no-trigger" onmouseover="moveNoButton()" onclick="moveNoButton()">Banget</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: MAIN CELEBRATION -->
+    <div id="main-screen">
+        <div class="confetti">🎉🎂✨💝</div>
+        <h1 class="main-title">Happy Birthday, Sayang!</h1>
+        
+        <!-- Frame Foto Lucu (Tinggal ganti link gambarnya nanti) -->
+        <div class="photo-frame">
+            <!-- Ganti src dengan link foto kalian berdua -->
+            <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=500" alt="Foto Pacar" style="width:250px; height:250px; object-fit:cover; border-radius:4px;">
+            <div class="caption">Ciee yang makin tuaaa! 🤪</div>
+        </div>
+
+        <!-- Surat Cinta Panjang -->
+        <div class="letter-box">
+            <p><strong>Dear Pacarku,</strong></p><br>
+            <p>Selamat ulang tahun ya! Semoga di umur yang baru ini kamu makin bahagia, makin dilancarkan segala urusannya, dan pastinya makin sabar ngadepin aku hehe. 🤍</p><br>
+            <p>Makasih ya udah selalu ada dan jadi bagian paling favorit dalam hari-hariku. Website sederhana ini sengaja aku bikin khusus buat kamu sebagai tanda kalau *effort*-ku nggak bakal habis buat bikin kamu senyum.</p><br>
+            <p>Habis ini kita makan-makan ya! I love you more than words can say. ✨</p>
+        </div>
+
+        <!-- Musik Latar (Bisa diganti dengan lagu kesukaan kalian dari Spotify) -->
+        <div class="music-box">
+            <iframe style="border-radius:12px" src="https://openplay.spotify.com/embed/track/6Uel7w2vjKIvFoI197X56A?utm_source=generator" width="300" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+    </div>
+
+    <script>
+        let quizStep = 1;
+
+        function goToQuiz() {
+            document.getElementById('welcome-screen').style.display = 'none';
+            document.getElementById('quiz-screen').style.display = 'flex';
+            resetNoButton();
+        }
+
+        function moveNoButton() {
+            const noBtn = document.getElementById('btn-no-trigger');
+            
+            // Generate koordinat acak agar tombol "Banget" kabur saat didekati
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function resetNoButton() {
+            const noBtn = document.getElementById('btn-no-trigger');
+            noBtn.style.position = 'absolute';
+            noBtn.style.right = '20px';
+            noBtn.style.top = '0px';
+        }
+
+        function nextQuizStep() {
+            if (quizStep === 1) {
+                // Lanjut ke pertanyaan kuis kedua yang lucu
+                document.getElementById('quiz-text').innerText = "Pertanyaan terakhir: Siapa orang paling gemes sedunia? 🤔";
+                const yesBtn = document.querySelector('.btn-yes');
+                yesBtn.innerText = "Kamu dong!";
+                
+                // Reset tombol no biar bisa lari lagi
+                resetNoButton();
+                const noBtn = document.getElementById('btn-no-trigger');
+                noBtn.innerText = "Bukan kamu";
+                
+                quizStep = 2;
+            } else {
+                // Menuju ke halaman utama ucapan selamat ulang tahun
+                document.getElementById('quiz-screen').style.display = 'none';
+                document.getElementById('main-screen').style.display = 'block';
+                triggerConfettiEffect();
+            }
+        }
+
+        function triggerConfettiEffect() {
+            // Efek sederhana untuk membuat pacar merasa spesial saat membuka halaman utama
+            console.log("Website ucapan berhasil dibuka!");
+        }
+    </script>
+</body>
+</html>
